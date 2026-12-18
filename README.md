@@ -147,7 +147,7 @@ cp .env.example .env
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_KEY=your-supabase-anon-public-key
 GROQ_API_KEY=your-groq-api-key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 **Never commit your `.env` file.** It's excluded from version control by default — make sure your `.gitignore` includes it.
@@ -175,7 +175,7 @@ The app will open at `http://localhost:8501`. You'll land on the Login page — 
    SUPABASE_URL = "https://your-project-ref.supabase.co"
    SUPABASE_KEY = "your-supabase-anon-public-key"
    GROQ_API_KEY = "your-groq-api-key"
-   GROQ_MODEL = "llama-3.3-70b-versatile"
+   GROQ_MODEL = "openai/gpt-oss-120b"
    ```
 
 5. Click **Deploy**. Streamlit Cloud will install `requirements.txt` and launch the app.

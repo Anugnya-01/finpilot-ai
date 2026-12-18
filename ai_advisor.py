@@ -4,6 +4,7 @@ Generates personalized financial advice using the Groq API (Llama 3.3).
 """
 
 import os
+import streamlit as st
 
 from dotenv import load_dotenv
 from groq import Groq
@@ -12,8 +13,11 @@ from utils import format_currency
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY", "")
+
+GROQ_MODEL = os.getenv("GROQ_MODEL") or st.secrets.get(
+    "GROQ_MODEL", "openai/gpt-oss-120b"
+)
 
 
 class AIAdvisorError(Exception):
